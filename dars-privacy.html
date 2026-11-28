@@ -109,34 +109,34 @@
 
         <p>مرحباً بك في تطبيق <strong>"درس خصوصي" (Dars Khosousy - Private Tutor AI)</strong>. نحن نأخذ خصوصية الطلاب وأولياء الأمور والمعلمين بأعلى درجات الجدية، ونلتزم التزاماً كاملاً بسياسات Google Play Developer وقوانين حماية خصوصية الأطفال (COPPA و GDPR-K).</p>
 
-        <h2>1. البيانات التي نجمعها وكيفية معالجتها</h2>
+        <h2>1. البيانات التي نعالجها وكيفية استخدامها</h2>
         <ul>
-            <li><strong>الأسئلة والنصوص التعليمية:</strong> يتم إرسال الأسئلة النصية أو أسئلة الامتحانات التي يكتبها الطالب مباشرة إلى خوادم الذكاء الاصطناعي (Google Gemini AI) بهدف وحيد هو تقديم شرح تربوي مفصل خطوة بخطوة بالحل النموذجي.</li>
-            <li><strong>صور المسائل والواجبات (الكاميرا والمعرض):</strong> عندما يلتقط الطالب صورة لمسألة أو صفحة كتاب مدرسي، تتم معالجة الصورة فوراً لفك رموز المسألة وشرحها. لا يتم تخزين صورك أو أرشفتها على خوادمنا الشخصية.</li>
-            <li><strong>التخزين المحلي الآمن (Local Storage):</strong> كافة إعدادات الطالب (الدولة المختارة، المرحلة الدراسية، المواد، الرصيد المتبقي لليوم، ومفتاح API الشخصي في نظام BYOK) تُحفظ <strong>محلياً فقط على هاتفك</strong>، ولا يتم رفعها أو مشاركتها مع أي خادم خارجي.</li>
-            <li><strong>الميكروفون والإملاء الصوتي:</strong> يُستخدم إذن الميكروفون فقط لتحويل صوت الطالب إلى نص عند الضغط على زر الإملاء الصوتي عبر محرك Google Speech الرسمي بهاتفك.</li>
+            <li><strong>الأسئلة والنصوص التعليمية:</strong> في وضع التجربة المجانية (5 أسئلة يومياً)، تُمرَّر الأسئلة النصية وملحقات الدرس عبر خادم وسيط عديم الحالة (Stateless Proxy على <code>dars-proxy.vercel.app</code>) مشفّر بـ HTTPS إلى Google Gemini AI لتوليد الشرح التعليمي دون أي تخزين أو تسجيل للبيانات. أما عند استخدام مفتاحك الشخصي (BYOK)، فيتصل جهازك مباشرة بمزود الذكاء الاصطناعي المختار (Google Gemini أو OpenAI أو DeepSeek أو Groq).</li>
+            <li><strong>صور المسائل والواجبات (الكاميرا ومنتقي الصور الآمن):</strong> تُستخدم صلاحية الكاميرا ومنتقي الصور المدمج بالنظام (Android Photo Picker، دون الحاجة لصلاحية الوصول الكامل لمعرض الصور) فقط عند ضغطك على زر إرفاق صورة واجب. يتم ضغط الصورة محلياً على جهازك ثم إرسالها لحظياً للشرح دون أرشفتها على خوادمنا.</li>
+            <li><strong>الميكروفون، الإملاء الصوتي، وتلخيص المحاضرات:</strong> تُطلب صلاحية الميكروفون وقت الاستخدام فقط عند الضغط على الإملاء الصوتي (عبر محرك التعرف الصوتي بالهاتف) أو تسجيل محاضرة صوتية (بحد أقصى 3 ميجابايت في التجربة المجانية و12 ميجابايت بمفتاح Gemini الشخصي).</li>
+            <li><strong>التخزين المحلي الآمن (Local Storage):</strong> كافة إعدادات الطالب وسجل المحادثات ومفتاح API الشخصي (في وضع BYOK) تُحفظ <strong>محلياً فقط على هاتفك</strong> (مع تعطيل النسخ السحابي التلقائي <code>allowBackup=false</code>)، ولا نجمعها على خوادمنا.</li>
         </ul>
 
-        <h2>2. خدمات الإعلانات والجهات الخارجية (Google AdMob)</h2>
-        <p>لضمان استمرار تقديم خدمات التطبيق والمناهج التعليمية مجاناً لجميع الطلاب، يعرض التطبيق مساحات إعلانية آمنة متوافقة مع إرشادات العائلة من Google:</p>
+        <h2>2. تجربة نظيفة خالية 100% من الإعلانات (Zero Ads)</h2>
+        <p>تطبيق "درس خصوصي" (الإصدار 1.1.2) خالٍ تماماً من أي إعلانات أو حزم تتبع إعلانية:</p>
         <ul>
-            <li><strong>Google AdMob:</strong> قد تجمع Google معرف الإعلانات الخاص بجهازك لتقديم إعلانات ملائمة وآمنة وفقاً لـ <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" style="color:var(--primary)">سياسة خصوصية Google</a>.</li>
-            <li><strong>إعلانات المكافأة الاختيارية:</strong> تُشاهد الإعلانات بمحض إرادة الطالب فقط عند رغبته في مضاعفة رصيد الأسئلة اليومي أو تحميل مذكرة الشرح PDF.</li>
+            <li><strong>لا وجود لـ Google AdMob أو إعلانات طرف ثالث:</strong> لا نعرض إعلانات بانر أو بينية أو مكافآت، ولا نجمع أو نقرأ معرف الإعلانات الخاص بجهازك (Advertising ID).</li>
+            <li><strong>تجربة مجانية يومية + فتح غير محدود بمفتاحك:</strong> يتيح التطبيق 5 أسئلة مجانية يومياً بدون إعلانات، مع شرح واضح لكيفية الحصول على مفتاح مجاني شخصي من Google AI Studio لفتح الاستخدام بلا حدود من داخل التطبيق.</li>
         </ul>
 
-        <h2>3. خصوصية الأطفال والطلاب (COPPA & Children's Privacy)</h2>
+        <h2>3. خصوصية الأطفال والطلاب وسلامة الذكاء الاصطناعي (COPPA)</h2>
         <p>تطبيق "درس خصوصي" مصمم ليكون بيئة تعليمية آمنة 100% للطلاب من مختلف الأعمار:</p>
         <ul>
-            <li>لا نطلب إنشاء حساب بالاسم الحقيقي أو تسجيل دخول برقم الهاتف.</li>
-            <li>لا نجمع أي معلومات تعريف شخصية (PII) من القاصرين أو الأطفال.</li>
-            <li>المحتوى الإعلاني المعروض مخصص ليكون آمناً وملائماً لجميع أفراد الأسرة.</li>
+            <li>لا نطلب إنشاء حساب بالاسم الحقيقي أو البريد الإلكتروني أو رقم الهاتف.</li>
+            <li>لا نجمع أي معلومات تعريف شخصية (PII) من القاصرين أو الأطفال، ولا نعرض لهم أي محتوى إعلاني.</li>
+            <li>يتضمن التطبيق تنبيهاً واضحاً بأن الشرح مولّد بالذكاء الاصطناعي بالإضافة إلى زر <strong>"🚩 إبلاغ"</strong> للإبلاغ الفوري عن أي رد غير مناسب وإخفائه.</li>
         </ul>
 
         <h2>4. حفظ البيانات وحذفها (Data Retention & Deletion)</h2>
-        <p>نظراً لأن جميع بيانات وسجل المحادثات والمفاتيح محفوظة محلياً على جهازك، فإنه يمكنك حذف كافة بياناتك فوراً في أي وقت بإحدى الطرق التالية:</p>
+        <p>نظراً لأن جميع بيانات وسجل المحادثات والمفاتيح محفوظة محلياً على جهازك فقط، ولا يحتفظ خادمنا الوسيط بأي سجل، يمكنك حذف كافة بياناتك فوراً بإحدى الطرق التالية:</p>
         <ul>
-            <li>الضغط على زر <strong>"مسح"</strong> داخل نافذة الرصيد لمسح مفتاحك فوراً.</li>
-            <li>مسح بيانات التطبيق أو إلغاء تثبيت التطبيق من إعدادات الهاتف لمسح كافة السجلات في ثانية واحدة.</li>
+            <li>الضغط على زر <strong>"مسح"</strong> داخل نافذة الباقات والرصيد لمسح مفتاحك الشخصي فوراً.</li>
+            <li>مسح بيانات التطبيق أو إلغاء تثبيت التطبيق من إعدادات الهاتف لمسح كافة المحادثات والسجلات في ثانية واحدة.</li>
         </ul>
 
         <h2>5. التواصل والدعم الفني</h2>
@@ -159,34 +159,34 @@
 
         <p>Welcome to <strong>"Dars Khosousy" (Private Tutor AI)</strong>. We take the privacy of students, parents, and educators very seriously and are fully committed to complying with Google Play Developer Policies, COPPA (Children's Online Privacy Protection Act), and GDPR-K regulations.</p>
 
-        <h2>1. Information We Collect and How It Is Used</h2>
+        <h2>1. Information We Process and How It Is Used</h2>
         <ul>
-            <li><strong>Study Questions & Prompts:</strong> Text prompts and curriculum questions entered by the student are transmitted directly to Google Gemini AI servers solely to generate pedagogical, step-by-step educational explanations and model solutions.</li>
-            <li><strong>Homework Photos & Camera Access:</strong> When you snap a photo of a textbook exercise or homework assignment, the image is transmitted securely to interpret the problem. We do not archive or store your homework photos on external servers.</li>
-            <li><strong>Local On-Device Storage (LocalStorage):</strong> All student preferences (selected country, academic stage, daily question quota, and your personal API key in BYOK mode) are stored <strong>strictly locally on your device</strong>. They are never transmitted to our private servers.</li>
-            <li><strong>Microphone & Audio Dictation:</strong> Microphone permissions are used exclusively when you tap the voice dictation button to convert your spoken query into text using the device's native speech recognition engine.</li>
+            <li><strong>Study Questions & Prompts:</strong> In the daily free trial (5 Qs/day), study prompts are relayed over HTTPS through our stateless Vercel proxy (<code>dars-proxy.vercel.app</code>) to Google Gemini AI solely to generate educational explanations without logging or retaining prompts. When you enter your own BYOK key, your device connects directly via HTTPS to your chosen AI provider (Google Gemini, OpenAI, DeepSeek, or Groq).</li>
+            <li><strong>Homework Photos (Camera & System Photo Picker):</strong> Camera permission and the privacy-friendly Android Photo Picker (no broad media storage permission requested) are used strictly on demand when you attach an exercise photo. Images are resized on-device before processing and are never archived on our servers.</li>
+            <li><strong>Microphone, Voice Input & Lecture Summaries:</strong> Microphone permission is requested at runtime only when you tap voice dictation (using your device's native speech recognizer) or record an audio lecture (capped at 3 MB in Free mode / 12 MB with your personal Gemini key).</li>
+            <li><strong>Local On-Device Storage (LocalStorage):</strong> Student preferences, chat history, and personal BYOK API keys are stored <strong>strictly locally on your device</strong> (with Android cloud backup disabled: <code>allowBackup=false</code>) and are never collected on our servers.</li>
         </ul>
 
-        <h2>2. Third-Party Services & Advertising (Google AdMob)</h2>
-        <p>To keep the application and all national curricula 100% free for students worldwide, the app integrates family-safe Google AdMob advertising:</p>
+        <h2>2. 100% Ad-Free Experience (No AdMob / No Ad ID)</h2>
+        <p>Dars Khosousy (v1.1.2) is completely ad-free and contains zero advertising SDKs or trackers:</p>
         <ul>
-            <li><strong>Google AdMob:</strong> Google may use device advertising identifiers to serve non-intrusive, family-safe ads in accordance with <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" style="color:var(--primary)">Google's Privacy Policy</a>.</li>
-            <li><strong>Optional Rewarded Ads:</strong> Ads are watched strictly upon user consent when seeking extra daily questions or exporting study notes as a PDF.</li>
+            <li><strong>No Ads & No Advertising ID:</strong> We do not integrate Google AdMob or any third-party ad network, do not display banner/interstitial/rewarded ads, and do not access your device Advertising ID.</li>
+            <li><strong>Free Trial & Personal Key (BYOK):</strong> Every student receives 5 free questions daily with zero ads, plus guided instructions to connect a free personal Google AI Studio key for Unlimited ∞ tutoring.</li>
         </ul>
 
-        <h2>3. Children's Privacy & COPPA Compliance</h2>
-        <p>Dars Khosousy is engineered as a secure educational environment suitable for all ages:</p>
+        <h2>3. Children's Privacy & AI Safety (COPPA Compliance)</h2>
+        <p>Dars Khosousy is engineered as a safe, distraction-free educational environment for learners of all ages:</p>
         <ul>
-            <li>We do not require account registration, personal phone numbers, or social media logins.</li>
-            <li>We never collect or sell Personally Identifiable Information (PII) from minors.</li>
-            <li>Ad inventory is configured to adhere to Google Families self-certified policies.</li>
+            <li>We do not require account registration, names, phone numbers, or social logins.</li>
+            <li>We never collect or sell Personally Identifiable Information (PII) from minors, and zero advertisements are shown.</li>
+            <li>The app displays a clear AI-generated educational content notice and includes an in-chat <strong>"🚩 Report"</strong> button to flag and hide inappropriate responses.</li>
         </ul>
 
         <h2>4. Data Retention and User Deletion Rights</h2>
-        <p>Because all interaction history and settings are maintained on-device, you maintain total control over your data:</p>
+        <p>Because all interaction history, settings, and API keys stay strictly on your device (and our proxy does not log or persist user prompts), you retain complete control:</p>
         <ul>
-            <li>You can clear your personal API key anytime by tapping <strong>"Clear"</strong> in the Quota screen.</li>
-            <li>Clearing the app's cache/storage or uninstalling the app permanently purges all local records instantaneously.</li>
+            <li>Tap <strong>"Clear"</strong> inside the Plans & Balance screen to remove your personal API key immediately.</li>
+            <li>Clearing the app's storage or uninstalling the app permanently removes all local history and preferences instantaneously.</li>
         </ul>
 
         <h2>5. Developer Contact Information</h2>
