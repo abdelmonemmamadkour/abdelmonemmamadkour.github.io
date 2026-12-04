@@ -30,6 +30,7 @@
             align-items: center;
             margin-bottom: 20px;
             gap: 12px;
+            flex-wrap: wrap;
         }
         .back-btn {
             display: inline-flex;
@@ -79,10 +80,11 @@
         p, li { color: #cbd5e1; font-size: 14.5px; }
         ul { padding-inline-start: 22px; }
         li { margin-bottom: 8px; }
-        code { background: rgba(56, 189, 248, 0.12); color: var(--primary); padding: 2px 6px; border-radius: 6px; font-size: 13px; }
+        code { background: rgba(56, 189, 248, 0.12); color: var(--primary); padding: 2px 6px; border-radius: 6px; font-size: 13px; direction: ltr; display: inline-block; }
         .badge { display: inline-block; background: rgba(16, 185, 129, 0.15); color: var(--accent); border: 1px solid var(--accent); padding: 3px 10px; border-radius: 8px; font-size: 12px; font-weight: 700; }
         .contact-box { background: rgba(56, 189, 248, 0.08); border: 1px solid var(--border-color); border-radius: 12px; padding: 16px; margin-top: 20px; }
         .footer-note { text-align: center; font-size: 12.5px; color: var(--text-muted); margin-top: 30px; }
+        a { color: var(--primary); }
         [dir="ltr"] { text-align: left; }
         [dir="rtl"] { text-align: right; }
     </style>
@@ -90,7 +92,7 @@
 <body>
 
     <div class="lang-switch-bar">
-        <a href="index.html" class="back-btn" id="backBtnText">⬅ العودة للتطبيق</a>
+        <a href="index.html" class="back-btn" id="backBtnText">⬅ العودة للمقر الرقمي (MADKOUR.tech)</a>
         <div class="lang-btns">
             <button type="button" class="lang-btn active" onclick="setLang('ar')">العربية</button>
             <button type="button" class="lang-btn" onclick="setLang('en')">English</button>
@@ -101,104 +103,132 @@
     <div id="content-ar" class="card" dir="rtl">
         <h1>🎓 سياسة الخصوصية — درس خصوصي (Dars Khosousy)</h1>
         <p>
-            <span class="badge">معتمد لـ Google Play</span> &nbsp;
-            <strong>تاريخ السريان:</strong> نوفمبر 2026 &nbsp;|&nbsp;
+            <span class="badge">معتمد لـ Google Play &amp; AdMob</span> &nbsp;
+            <strong>تاريخ التحديث والسريان:</strong> ديسمبر 2026 &nbsp;|&nbsp;
             <strong>معرف الحزمة:</strong> <code>tech.madkour.darskhosousy</code> &nbsp;|&nbsp;
-            <strong>المطور:</strong> Madkour Tech
+            <strong>المطور:</strong> المهندس عبد المنعم مدكور (MADKOUR.tech)
         </p>
 
-        <p>مرحباً بك في تطبيق <strong>"درس خصوصي" (Dars Khosousy - Private Tutor AI)</strong>. نحن نأخذ خصوصية الطلاب وأولياء الأمور والمعلمين بأعلى درجات الجدية، ونلتزم التزاماً كاملاً بسياسات Google Play Developer وقوانين حماية خصوصية الأطفال (COPPA و GDPR-K).</p>
+        <p>مرحباً بك في تطبيق <strong>"درس خصوصي" (Dars Khosousy - Private Tutor AI)</strong>. نحن نأخذ خصوصية الطلاب وأولياء الأمور والمعلمين بأعلى درجات الجدية، ونلتزم التزاماً كاملاً بسياسات Google Play Developer وقوانين حماية خصوصية الأطفال (COPPA و GDPR-K) وسياسات ناشر الإعلانات Google AdMob.</p>
 
         <h2>1. البيانات التي نعالجها وكيفية استخدامها</h2>
         <ul>
-            <li><strong>الأسئلة والنصوص التعليمية:</strong> في وضع التجربة المجانية (5 أسئلة يومياً)، تُمرَّر الأسئلة النصية وملحقات الدرس عبر خادم وسيط عديم الحالة (Stateless Proxy على <code>dars-proxy.vercel.app</code>) مشفّر بـ HTTPS إلى Google Gemini AI لتوليد الشرح التعليمي دون أي تخزين أو تسجيل للبيانات. أما عند استخدام مفتاحك الشخصي (BYOK)، فيتصل جهازك مباشرة بمزود الذكاء الاصطناعي المختار (Google Gemini أو OpenAI أو DeepSeek أو Groq).</li>
+            <li><strong>الأسئلة والنصوص التعليمية:</strong> في وضع التجربة المجانية (5 أسئلة يومياً)، تُمرَّر الأسئلة النصية وملحقات الدرس عبر خادم وسيط عديم الحالة (Stateless Proxy على <code>dars-proxy.vercel.app</code>) مشفّر بـ HTTPS إلى Google Gemini AI لتوليد الشرح التعليمي دون أي تخزين أو تسجيل للبيانات. أما عند استخدام مفتاحك الشخصي (BYOK — حتى 20 سؤالاً يومياً مع إمكانية إضافة رصيد عبر إعلان المكافأة)، فيتصل جهازك مباشرة بمزود الذكاء الاصطناعي المختار (Google Gemini أو OpenAI أو DeepSeek أو Groq).</li>
             <li><strong>صور المسائل والواجبات (الكاميرا ومنتقي الصور الآمن):</strong> تُستخدم صلاحية الكاميرا ومنتقي الصور المدمج بالنظام (Android Photo Picker، دون الحاجة لصلاحية الوصول الكامل لمعرض الصور) فقط عند ضغطك على زر إرفاق صورة واجب. يتم ضغط الصورة محلياً على جهازك ثم إرسالها لحظياً للشرح دون أرشفتها على خوادمنا.</li>
             <li><strong>الميكروفون، الإملاء الصوتي، وتلخيص المحاضرات:</strong> تُطلب صلاحية الميكروفون وقت الاستخدام فقط عند الضغط على الإملاء الصوتي (عبر محرك التعرف الصوتي بالهاتف) أو تسجيل محاضرة صوتية (بحد أقصى 3 ميجابايت في التجربة المجانية و12 ميجابايت بمفتاح Gemini الشخصي).</li>
-            <li><strong>التخزين المحلي الآمن (Local Storage):</strong> كافة إعدادات الطالب وسجل المحادثات ومفتاح API الشخصي (في وضع BYOK) تُحفظ <strong>محلياً فقط على هاتفك</strong> (مع تعطيل النسخ السحابي التلقائي <code>allowBackup=false</code>)، ولا نجمعها على خوادمنا.</li>
+            <li><strong>التخزين المحلي الآمن وإحصائيات «تحدي الأصدقاء»:</strong> كافة إعدادات الطالب، وسجل المحادثات، ومفتاح API الشخصي (في وضع BYOK)، وإحصائيات المذاكرة الأسبوعية لميزة <strong>«تحدي الأصدقاء»</strong> (مدة المكوث في شاشة الشات، عدد الأسئلة، وعدد المذكرات المحمّلة) تُحفظ <strong>محلياً فقط على هاتفك</strong> (مع تعطيل النسخ السحابي التلقائي <code>allowBackup=false</code>)، ولا تُرفع لخوادمنا. وتتم مشاركة بطاقة الإنجازات فقط عند ضغط الطالب طوعاً على زر المشاركة.</li>
         </ul>
 
-        <h2>2. تجربة نظيفة خالية 100% من الإعلانات (Zero Ads)</h2>
-        <p>تطبيق "درس خصوصي" (الإصدار 1.1.2) خالٍ تماماً من أي إعلانات أو حزم تتبع إعلانية:</p>
+        <h2>2. الإعلانات وخدمات الجهات الخارجية (Google AdMob)</h2>
+        <p>لضمان استمرار إتاحة التطبيق والمناهج الدراسية مجاناً للطلاب، يعتمد التطبيق (سواء في الوضع المجاني أو وضع مفتاحك الشخصي BYOK) على شبكة إعلانات <strong>Google AdMob</strong> وفق الضوابط التالية:</p>
         <ul>
-            <li><strong>لا وجود لـ Google AdMob أو إعلانات طرف ثالث:</strong> لا نعرض إعلانات بانر أو بينية أو مكافآت، ولا نجمع أو نقرأ معرف الإعلانات الخاص بجهازك (Advertising ID).</li>
-            <li><strong>تجربة مجانية يومية + فتح غير محدود بمفتاحك:</strong> يتيح التطبيق 5 أسئلة مجانية يومياً بدون إعلانات، مع شرح واضح لكيفية الحصول على مفتاح مجاني شخصي من Google AI Studio لفتح الاستخدام بلا حدود من داخل التطبيق.</li>
+            <li><strong>أنواع الإعلانات المعروضة:</strong>
+                <ul>
+                    <li>إعلان <strong>بانر (Banner Ad)</strong> ثابت ومناسب في أعلى شاشة المحادثة دون التداخل مع كتابة الأسئلة.</li>
+                    <li>إعلان <strong>بيني (Interstitial Ad)</strong> عند فتح المحادثة للمراحل الإعدادية والمتوسطة والثانوية والجامعية فقط مع الحفاظ على <strong>فاصل أمان زمني لا يقل عن 4 دقائق</strong> بين كل إعلان وآخر، مع <strong>حظر قطعي 100% للإعلانات البينية في المرحلة الابتدائية</strong> ومثيلاتها حول العالم.</li>
+                    <li>إعلانات <strong>مكافأة اختيارية (Rewarded Ads)</strong> تُشاهد بمحض إرادة الطالب فقط عند انتهاء الرصيد اليومي للحصول على <strong>10 أسئلة إضافية</strong>.</li>
+                </ul>
+            </li>
+            <li><strong>معرّف الإعلانات (Advertising ID) ونموذج الموافقة (UMP):</strong> قد تستخدم حزمة <code>Google Mobile Ads SDK</code> معرّف الإعلانات الخاص بجهازك (<code>Advertising ID</code>) وإشارات تقنية/تفاعل محدودة لعرض الإعلانات ومنع الاحتيال وتطبيق نموذج الموافقة الإقليمي (Google UMP) وفقاً لـ <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">سياسة خصوصية Google</a>.</li>
+            <li><strong>التحكم في الإعلانات:</strong> يمكنك في أي وقت إعادة ضبط معرّف الإعلانات أو إيقاف الإعلانات المخصصة من إعدادات جهاز Android (الإعدادات ← الخصوصية ← الإعلانات).</li>
         </ul>
 
-        <h2>3. خصوصية الأطفال والطلاب وسلامة الذكاء الاصطناعي (COPPA)</h2>
-        <p>تطبيق "درس خصوصي" مصمم ليكون بيئة تعليمية آمنة 100% للطلاب من مختلف الأعمار:</p>
+        <h2>3. خصوصية الأطفال والطلاب وسلامة الذكاء الاصطناعي (COPPA &amp; Google Families)</h2>
+        <p>تطبيق "درس خصوصي" مصمم ليكون بيئة تعليمية آمنة ومنضبطة للطلاب من مختلف الأعمار:</p>
         <ul>
-            <li>لا نطلب إنشاء حساب بالاسم الحقيقي أو البريد الإلكتروني أو رقم الهاتف.</li>
-            <li>لا نجمع أي معلومات تعريف شخصية (PII) من القاصرين أو الأطفال، ولا نعرض لهم أي محتوى إعلاني.</li>
+            <li>لا نطلب إنشاء حساب بالاسم الحقيقي أو البريد الإلكتروني أو رقم الهاتف، ولا نجمع أي معلومات تعريف شخصية (PII) من الأطفال أو القاصرين.</li>
+            <li>نلتزم بسياسات العائلة من Google Play عبر حجب الإعلانات البينية عن المرحلة الابتدائية وتقييد تصنيف المحتوى الإعلاني ليكون مناسباً للعائلة والطلاب.</li>
             <li>يتضمن التطبيق تنبيهاً واضحاً بأن الشرح مولّد بالذكاء الاصطناعي بالإضافة إلى زر <strong>"🚩 إبلاغ"</strong> للإبلاغ الفوري عن أي رد غير مناسب وإخفائه.</li>
         </ul>
 
-        <h2>4. حفظ البيانات وحذفها (Data Retention & Deletion)</h2>
-        <p>نظراً لأن جميع بيانات وسجل المحادثات والمفاتيح محفوظة محلياً على جهازك فقط، ولا يحتفظ خادمنا الوسيط بأي سجل، يمكنك حذف كافة بياناتك فوراً بإحدى الطرق التالية:</p>
+        <h2>4. حفظ البيانات وحذفها (Data Retention &amp; Deletion)</h2>
+        <p>نظراً لأن جميع بيانات وسجل المحادثات وإحصائيات المذاكرة والمفاتيح محفوظة محلياً على جهازك فقط، ولا يحتفظ خادمنا الوسيط بأي سجل، يمكنك حذف كافة بياناتك فوراً بإحدى الطرق التالية:</p>
         <ul>
-            <li>الضغط على زر <strong>"مسح"</strong> داخل نافذة الباقات والرصيد لمسح مفتاحك الشخصي فوراً.</li>
-            <li>مسح بيانات التطبيق أو إلغاء تثبيت التطبيق من إعدادات الهاتف لمسح كافة المحادثات والسجلات في ثانية واحدة.</li>
+            <li>الضغط على زر <strong>"مسح"</strong> داخل شاشة الأنظمة والرصيد لمسح مفتاحك الشخصي فوراً.</li>
+            <li>مسح بيانات التطبيق أو إلغاء تثبيت التطبيق من إعدادات الهاتف لمسح كافة المحادثات والسجلات والإحصائيات في ثانية واحدة.</li>
         </ul>
 
-        <h2>5. التواصل والدعم الفني</h2>
+        <h2>5. أمان البيانات وعدم مشاركتها</h2>
+        <ul>
+            <li>أي بيانات تُرسل إلى خدمات الذكاء الاصطناعي أو البحث التعليمي الاختياري تنتقل عبر اتصال مشفّر (<code>HTTPS / TLS</code>) ولا تُخزَّن على خوادم خاصة بنا.</li>
+            <li>لا نبيع بيانات المستخدمين الشخصية ولا نشاركها مع أي طرف ثالث لأغراض تسويقية.</li>
+        </ul>
+
+        <h2>6. التواصل والدعم الفني والتعديلات على السياسة</h2>
         <div class="contact-box">
             <p style="margin:0 0 6px 0;">إذا كان لديك أي سؤال أو استفسار حول سياسة الخصوصية أو بياناتك التعليمية، يمكنك التواصل معنا مباشرة:</p>
             <p style="margin:0;">📧 <strong>البريد الإلكتروني للدعم والمطور:</strong> <code>abdelmonem.m.a.madkour@gmail.com</code></p>
-            <p style="margin:6px 0 0 0;">🏢 <strong>الجهة المطورة:</strong> Madkour Tech Solutions — Cairo, Egypt</p>
+            <p style="margin:6px 0 0 0;">🏢 <strong>الجهة المطورة:</strong> Madkour Tech Solutions — Cairo, Egypt (<a href="https://madkour.tech" target="_blank" rel="noopener noreferrer">MADKOUR.tech</a>)</p>
         </div>
+        <p style="margin-top:12px;">قد نُحدّث هذه السياسة عند إضافة ميزات جديدة؛ ويظهر تاريخ السريان المحدّث أعلى هذه الصفحة.</p>
     </div>
 
     <!-- English Section -->
     <div id="content-en" class="card" dir="ltr" style="display:none;">
         <h1>🎓 Privacy Policy — Dars Khosousy (Private Tutor AI)</h1>
         <p>
-            <span class="badge">Google Play Compliant</span> &nbsp;
-            <strong>Effective Date:</strong> November 2026 &nbsp;|&nbsp;
+            <span class="badge">Google Play &amp; AdMob Compliant</span> &nbsp;
+            <strong>Effective Date:</strong> December 2026 &nbsp;|&nbsp;
             <strong>Package Name:</strong> <code>tech.madkour.darskhosousy</code> &nbsp;|&nbsp;
-            <strong>Developer:</strong> Madkour Tech
+            <strong>Developer:</strong> Eng. Abdelmonem Madkour (MADKOUR.tech)
         </p>
 
-        <p>Welcome to <strong>"Dars Khosousy" (Private Tutor AI)</strong>. We take the privacy of students, parents, and educators very seriously and are fully committed to complying with Google Play Developer Policies, COPPA (Children's Online Privacy Protection Act), and GDPR-K regulations.</p>
+        <p>Welcome to <strong>"Dars Khosousy" (Private Tutor AI)</strong>. We take the privacy of students, parents, and educators very seriously and are fully committed to complying with Google Play Developer Policies, COPPA (Children's Online Privacy Protection Act), GDPR-K, and Google AdMob Publisher Policies.</p>
 
         <h2>1. Information We Process and How It Is Used</h2>
         <ul>
-            <li><strong>Study Questions & Prompts:</strong> In the daily free trial (5 Qs/day), study prompts are relayed over HTTPS through our stateless Vercel proxy (<code>dars-proxy.vercel.app</code>) to Google Gemini AI solely to generate educational explanations without logging or retaining prompts. When you enter your own BYOK key, your device connects directly via HTTPS to your chosen AI provider (Google Gemini, OpenAI, DeepSeek, or Groq).</li>
-            <li><strong>Homework Photos (Camera & System Photo Picker):</strong> Camera permission and the privacy-friendly Android Photo Picker (no broad media storage permission requested) are used strictly on demand when you attach an exercise photo. Images are resized on-device before processing and are never archived on our servers.</li>
-            <li><strong>Microphone, Voice Input & Lecture Summaries:</strong> Microphone permission is requested at runtime only when you tap voice dictation (using your device's native speech recognizer) or record an audio lecture (capped at 3 MB in Free mode / 12 MB with your personal Gemini key).</li>
-            <li><strong>Local On-Device Storage (LocalStorage):</strong> Student preferences, chat history, and personal BYOK API keys are stored <strong>strictly locally on your device</strong> (with Android cloud backup disabled: <code>allowBackup=false</code>) and are never collected on our servers.</li>
+            <li><strong>Study Questions &amp; Prompts:</strong> In the daily free trial (5 Qs/day), study prompts are relayed over HTTPS through our stateless Vercel proxy (<code>dars-proxy.vercel.app</code>) to Google Gemini AI solely to generate educational explanations without logging or retaining prompts. When you enter your own BYOK key (20 Qs/day + 10 bonus questions via optional rewarded ad), your device connects directly via HTTPS to your chosen AI provider (Google Gemini, OpenAI, DeepSeek, or Groq).</li>
+            <li><strong>Homework Photos (Camera &amp; System Photo Picker):</strong> Camera permission and the privacy-friendly Android Photo Picker (no broad media storage permission requested) are used strictly on demand when you attach an exercise photo. Images are resized on-device before processing and are never archived on our servers.</li>
+            <li><strong>Microphone, Voice Input &amp; Lecture Summaries:</strong> Microphone permission is requested at runtime only when you tap voice dictation (using your device's native speech recognizer) or record an audio lecture (capped at 3 MB in Free mode / 12 MB with your personal Gemini key).</li>
+            <li><strong>Local On-Device Storage &amp; Friends Challenge Stats:</strong> Student preferences, chat history, personal BYOK API keys, and weekly study metrics for the <strong>Friends Challenge</strong> feature (chat study time, questions asked, and PDF booklets downloaded) are stored <strong>strictly locally on your device</strong> (with Android cloud backup disabled: <code>allowBackup=false</code>) and are never collected on our servers. Achievement summary cards are shared only when explicitly triggered by the user.</li>
         </ul>
 
-        <h2>2. 100% Ad-Free Experience (No AdMob / No Ad ID)</h2>
-        <p>Dars Khosousy (v1.1.2) is completely ad-free and contains zero advertising SDKs or trackers:</p>
+        <h2>2. Advertising &amp; Third-Party Services (Google AdMob)</h2>
+        <p>To keep the app and national curricula accessible free of charge, Dars Khosousy integrates <strong>Google AdMob</strong> across both Free and BYOK modes with strict educational safeguards:</p>
         <ul>
-            <li><strong>No Ads & No Advertising ID:</strong> We do not integrate Google AdMob or any third-party ad network, do not display banner/interstitial/rewarded ads, and do not access your device Advertising ID.</li>
-            <li><strong>Free Trial & Personal Key (BYOK):</strong> Every student receives 5 free questions daily with zero ads, plus guided instructions to connect a free personal Google AI Studio key for Unlimited ∞ tutoring.</li>
+            <li><strong>Ad Formats Used:</strong>
+                <ul>
+                    <li>A fixed <strong>Banner Ad</strong> positioned cleanly at the top of the chat screen without obstructing input controls.</li>
+                    <li>An <strong>Interstitial Ad</strong> when opening a chat session for preparatory/middle, secondary, and university grades only, protected by a <strong>4-minute safety cooldown</strong> — and <strong>100% disabled for primary/elementary school stages</strong> worldwide.</li>
+                    <li>Optional <strong>Rewarded Ads</strong> viewed strictly upon user choice after exhausting daily quota to unlock <strong>+10 bonus questions</strong>.</li>
+                </ul>
+            </li>
+            <li><strong>Advertising ID &amp; Consent (UMP):</strong> The <code>Google Mobile Ads SDK</code> may process the device <code>Advertising ID</code> and limited diagnostic/interaction signals for ad delivery, fraud prevention, and regional consent management (Google UMP) in accordance with <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google's Privacy Policy</a>.</li>
+            <li><strong>User Ad Controls:</strong> You can reset your Advertising ID or opt out of personalized advertising anytime in Android Settings (Settings &rarr; Privacy &rarr; Ads).</li>
         </ul>
 
-        <h2>3. Children's Privacy & AI Safety (COPPA Compliance)</h2>
-        <p>Dars Khosousy is engineered as a safe, distraction-free educational environment for learners of all ages:</p>
+        <h2>3. Children's Privacy, Google Play Families &amp; AI Safety (COPPA)</h2>
+        <p>Dars Khosousy is engineered as a safe educational environment for learners of all ages:</p>
         <ul>
-            <li>We do not require account registration, names, phone numbers, or social logins.</li>
-            <li>We never collect or sell Personally Identifiable Information (PII) from minors, and zero advertisements are shown.</li>
+            <li>We do not require account registration, names, phone numbers, or social logins, and we never knowingly collect Personally Identifiable Information (PII) from minors.</li>
+            <li>In alignment with Google Play Families guidelines, interstitial ads are strictly blocked on elementary stages and ad content ratings are restricted to family-safe categories.</li>
             <li>The app displays a clear AI-generated educational content notice and includes an in-chat <strong>"🚩 Report"</strong> button to flag and hide inappropriate responses.</li>
         </ul>
 
         <h2>4. Data Retention and User Deletion Rights</h2>
-        <p>Because all interaction history, settings, and API keys stay strictly on your device (and our proxy does not log or persist user prompts), you retain complete control:</p>
+        <p>Because all interaction history, weekly study stats, settings, and API keys stay strictly on your device (and our proxy does not log or persist user prompts), you retain complete control:</p>
         <ul>
-            <li>Tap <strong>"Clear"</strong> inside the Plans & Balance screen to remove your personal API key immediately.</li>
-            <li>Clearing the app's storage or uninstalling the app permanently removes all local history and preferences instantaneously.</li>
+            <li>Tap <strong>"Clear"</strong> inside the Plans &amp; Balance screen to remove your personal API key immediately.</li>
+            <li>Clearing the app's storage or uninstalling the app permanently removes all local history, stats, and preferences instantaneously.</li>
         </ul>
 
-        <h2>5. Developer Contact Information</h2>
+        <h2>5. Data Security &amp; No Sale of Personal Data</h2>
+        <ul>
+            <li>All communications with AI providers and optional educational web search travel over encrypted <code>HTTPS / TLS</code> and are not persisted on our servers.</li>
+            <li>We do not sell user data or share personal information with third parties for marketing purposes.</li>
+        </ul>
+
+        <h2>6. Developer Contact Information &amp; Policy Updates</h2>
         <div class="contact-box">
             <p style="margin:0 0 6px 0;">For questions, feedback, or inquiries regarding this Privacy Policy, please contact our team:</p>
             <p style="margin:0;">📧 <strong>Support Email:</strong> <code>abdelmonem.m.a.madkour@gmail.com</code></p>
-            <p style="margin:6px 0 0 0;">🏢 <strong>Developer:</strong> Madkour Tech Solutions — Cairo, Egypt</p>
+            <p style="margin:6px 0 0 0;">🏢 <strong>Developer:</strong> Madkour Tech Solutions — Cairo, Egypt (<a href="https://madkour.tech" target="_blank" rel="noopener noreferrer">MADKOUR.tech</a>)</p>
         </div>
+        <p style="margin-top:12px;">We may update this Privacy Policy as features evolve; any updates take effect from the revision date shown at the top of this page.</p>
     </div>
 
     <div class="footer-note">
-        &copy; 2026 Dars Khosousy (Private Tutor AI). All rights reserved.
+        &copy; 2026 Dars Khosousy (Private Tutor AI) • MADKOUR.tech. All rights reserved.
     </div>
 
     <script>
@@ -215,14 +245,14 @@
                 enContent.style.display = 'block';
                 document.documentElement.lang = 'en';
                 document.documentElement.dir = 'ltr';
-                backBtn.textContent = '⬅ Back to App';
+                backBtn.textContent = '⬅ Back to MADKOUR.tech';
                 btns[1].classList.add('active');
             } else {
                 arContent.style.display = 'block';
                 enContent.style.display = 'none';
                 document.documentElement.lang = 'ar';
                 document.documentElement.dir = 'rtl';
-                backBtn.textContent = '⬅ العودة للتطبيق';
+                backBtn.textContent = '⬅ العودة للمقر الرقمي (MADKOUR.tech)';
                 btns[0].classList.add('active');
             }
         }
