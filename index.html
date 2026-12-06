@@ -482,6 +482,7 @@
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
     }
     .icon-dars { background: linear-gradient(135deg, #10b981, #047857); }
+    .icon-bridge { background: linear-gradient(135deg, #4f46e5, #7c3aed); overflow: hidden; }
     .icon-ratbi { background: linear-gradient(135deg, #f59e0b, #b45309); }
     .icon-masareefi { background: linear-gradient(135deg, #3b82f6, #1d4ed8); }
     .icon-roboz { background: linear-gradient(135deg, #8b5cf6, #6d28d9); }
@@ -791,11 +792,11 @@
     <div class="category-tabs">
       <button class="cat-btn active" onclick="filterCategory('all', this)">
         <span data-i18n="tabAll">🌟 الكل</span>
-        <span class="cat-count" id="countAll">5</span>
+        <span class="cat-count" id="countAll">6</span>
       </button>
       <button class="cat-btn" onclick="filterCategory('edu', this)">
         <span data-i18n="tabEdu">🎓 تطبيقات تعليمية</span>
-        <span class="cat-count">1</span>
+        <span class="cat-count">2</span>
       </button>
       <button class="cat-btn" onclick="filterCategory('finance', this)">
         <span data-i18n="tabFinance">💰 تطبيقات مالية ومصاريف</span>
@@ -838,7 +839,33 @@
         </div>
       </div>
 
-      <!-- App 2: Ratbi (Finance) -->
+      <!-- App 2: Language Bridge (Edu) -->
+      <div class="app-card" data-cat="edu" data-title="جسر اللغات تعلم لغات ذكاء اصطناعي محادثة نطق language bridge pont des langues puente idiomas sprachbrücke dil köprüsü ai tutor byok">
+        <div>
+          <div class="app-top">
+            <div class="app-icon icon-bridge">
+              <img src="language-bridge-icon.png" alt="Language Bridge" style="width:100%;height:100%;object-fit:cover;display:block;">
+            </div>
+            <div class="app-meta">
+              <h3 data-i18n="bridgeTitle">جسر اللغات (Language Bridge)</h3>
+              <span class="app-badge-cat" data-i18n="bridgeCat">قسم: التطبيقات التعليمية</span>
+            </div>
+          </div>
+          <p class="app-desc" data-i18n="bridgeDesc">
+            مدرب لغات ذكي يعلّمك أي لغة في العالم من لغتك الأم عبر نوافذ تعلّم منفصلة لكل فرد، وتمارين نطق ومحادثات AI بمفتاح Gemini الشخصي ودون إعلانات.
+          </p>
+          <div class="app-tags" id="tagsBridge"></div>
+        </div>
+        <div class="app-footer">
+          <a href="https://play.google.com/store/apps/details?id=tech.madkour.languagebridge" target="_blank" rel="noopener noreferrer" class="btn-playstore">
+            <span data-i18n="bridgeCta">Google Play</span>
+            <span class="arrow-icon">➔</span>
+          </a>
+          <a href="language-bridge-privacy.html" class="link-privacy" data-i18n="privacyLink">سياسة الخصوصية</a>
+        </div>
+      </div>
+
+      <!-- App 3: Ratbi (Finance) -->
       <div class="app-card" data-cat="finance" data-title="راتبي مرتبات فلوس رواتب حساب الموظفين ratbi salary payroll finance employee calculator">
         <div>
           <div class="app-top">
@@ -1032,7 +1059,7 @@ google.com, pub-5678156801731088, DIRECT, f08c47fec0942fa0
     "tabGames": "🎮 ألعاب وترفيه",
     "darsTitle": "درس خصوصي (Private Tutor AI)",
     "darsCat": "قسم: التطبيقات التعليمية",
-    "darsDesc": "معلّمك الخصوصي الذكي لمناهج 17 دولة ومنظومة الأزهر الشريف بالكامل. يدعم حل المسائل بالكاميرا خطوة بخطوة بالذكاء الاصطناعي و9 لغات عالمية.",
+    "darsDesc": "معلّمك الخصوصي الذكي لمناهج 17 دولة ومنظومة الأزهر الشريف بالكامل. يدعم حل المسائل بالكاميرا خطوة بخطوة، ومذكرات PDF، وجدول تحدي الأصدقاء بـ 9 لغات عالمية.",
     "darsTags": [
       "تعليمي",
       "17 دولة",
@@ -1040,6 +1067,16 @@ google.com, pub-5678156801731088, DIRECT, f08c47fec0942fa0
       "Google Play"
     ],
     "darsCta": "Google Play (منشور)",
+    "bridgeTitle": "جسر اللغات (Language Bridge)",
+    "bridgeCat": "قسم: التطبيقات التعليمية",
+    "bridgeDesc": "مدرب لغات ذكي يعلّمك أي لغة في العالم من لغتك الأم عبر نوافذ تعلّم منفصلة لكل فرد، وتمارين نطق ومحادثات AI بمفتاح Gemini الشخصي ودون إعلانات.",
+    "bridgeTags": [
+      "تعليم لغات",
+      "محادثة AI",
+      "نوافذ عائلية",
+      "بدون إعلانات"
+    ],
+    "bridgeCta": "Google Play",
     "ratbiTitle": "تطبيق راتبي (Ratbi)",
     "ratbiCat": "قسم: التطبيقات المالية",
     "ratbiDesc": "الحساب الذكي الدقيق للمرتبات والحوافز والبدلات، مع مؤقت تنازلي وتنبيهات مواعيد صرف الرواتب للموظفين وإدارة الالتزامات المالية.",
@@ -1114,7 +1151,7 @@ google.com, pub-5678156801731088, DIRECT, f08c47fec0942fa0
     "tabGames": "🎮 Games & Fun",
     "darsTitle": "Private Tutor AI (درس خصوصي)",
     "darsCat": "Category: Educational Apps",
-    "darsDesc": "Your smart personal AI tutor for official curricula across 17 countries and Al-Azhar. Supports instant step-by-step camera homework solutions in 9 world languages.",
+    "darsDesc": "Your smart personal AI tutor for official curricula across 17 countries and Al-Azhar. Features camera homework solver, AI PDF booklets, and weekly Friends Challenge in 9 languages.",
     "darsTags": [
       "Education",
       "17 Curricula",
@@ -1122,6 +1159,16 @@ google.com, pub-5678156801731088, DIRECT, f08c47fec0942fa0
       "Google Play"
     ],
     "darsCta": "Google Play (Live)",
+    "bridgeTitle": "Language Bridge (جسر اللغات)",
+    "bridgeCat": "Category: Educational Apps",
+    "bridgeDesc": "Personal AI language tutor connecting any native language to any target language with multi-user Learning Windows, speaking practice & ad-free BYOK Gemini AI.",
+    "bridgeTags": [
+      "Languages",
+      "AI Roleplay",
+      "Multi-Window",
+      "Ad-Free"
+    ],
+    "bridgeCta": "Google Play",
     "ratbiTitle": "Ratbi: Salary & Payroll (راتبي)",
     "ratbiCat": "Category: Finance & Salaries",
     "ratbiDesc": "Precise payroll, allowance, and net salary calculator with live countdown timers and payday notifications for public and private sector employees.",
@@ -1196,7 +1243,7 @@ google.com, pub-5678156801731088, DIRECT, f08c47fec0942fa0
     "tabGames": "🎮 Jeux & Loisirs",
     "darsTitle": "Private Tutor AI (درس خصوصي)",
     "darsCat": "Catégorie : Applications éducatives",
-    "darsDesc": "Votre tuteur personnel IA couvrant les programmes scolaires officiels de 17 pays et d'Al-Azhar. Résolution de devoirs par caméra étape par étape en 9 langues.",
+    "darsDesc": "Votre tuteur personnel IA pour les programmes de 17 pays et d'Al-Azhar. Inclut résolution photo, fiches PDF et Défi entre Amis hebdomadaire en 9 langues.",
     "darsTags": [
       "Éducation",
       "17 Programmes",
@@ -1204,6 +1251,16 @@ google.com, pub-5678156801731088, DIRECT, f08c47fec0942fa0
       "Google Play"
     ],
     "darsCta": "Google Play (En ligne)",
+    "bridgeTitle": "Pont des Langues (Language Bridge)",
+    "bridgeCat": "Catégorie : Applications éducatives",
+    "bridgeDesc": "Tuteur de langues IA pour apprendre toute langue depuis votre langue maternelle, avec fenêtres d'apprentissage familiales et pratique vocale sans pub.",
+    "bridgeTags": [
+      "Langues",
+      "Jeu de rôle IA",
+      "Multi-profils",
+      "Sans pub"
+    ],
+    "bridgeCta": "Google Play",
     "ratbiTitle": "Ratbi : Gestion des salaires (راتبي)",
     "ratbiCat": "Catégorie : Finance & Salaires",
     "ratbiDesc": "Calculateur intelligent et précis de salaires, primes et paie avec compte à rebours et alertes de dates de versement pour les employés.",
@@ -1278,7 +1335,7 @@ google.com, pub-5678156801731088, DIRECT, f08c47fec0942fa0
     "tabGames": "🎮 Spiele & Unterhaltung",
     "darsTitle": "Private Tutor AI (درس خصوصي)",
     "darsCat": "Kategorie: Bildungs-Apps",
-    "darsDesc": "Ihr persönlicher KI-Nachhilfelehrer für Lehrpläne in 17 Ländern und Al-Azhar. Unterstützt schrittweise Kamera-Aufgabenlösungen in 9 Sprachen.",
+    "darsDesc": "Ihr persönlicher KI-Nachhilfelehrer für Lehrpläne in 17 Ländern und Al-Azhar. Mit Kamera-Lösungen, KI-Lernheften (PDF) und wöchentlicher Freunde-Challenge in 9 Sprachen.",
     "darsTags": [
       "Bildung",
       "17 Lehrpläne",
@@ -1286,6 +1343,16 @@ google.com, pub-5678156801731088, DIRECT, f08c47fec0942fa0
       "Google Play"
     ],
     "darsCta": "Google Play (Aktiv)",
+    "bridgeTitle": "Sprachbrücke (Language Bridge)",
+    "bridgeCat": "Kategorie: Bildungs-Apps",
+    "bridgeDesc": "Persönlicher KI-Sprachtrainer für jede Sprachkombination mit getrennten Lernfenstern, Aussprachetraining und werbefreiem BYOK-Zugang.",
+    "bridgeTags": [
+      "Sprachen",
+      "KI-Dialoge",
+      "Lernfenster",
+      "Werbefrei"
+    ],
+    "bridgeCta": "Google Play",
     "ratbiTitle": "Ratbi: Gehalt & Bezüge (راتبي)",
     "ratbiCat": "Kategorie: Finanzen & Gehälter",
     "ratbiDesc": "Präziser Gehalts-, Zulagen- und Nettorechner mit Countdown-Timer und Benachrichtigungen zum Auszahlungstag für Arbeitnehmer.",
@@ -1360,7 +1427,7 @@ google.com, pub-5678156801731088, DIRECT, f08c47fec0942fa0
     "tabGames": "🎮 Juegos y Diversión",
     "darsTitle": "Private Tutor AI (درس خصوصي)",
     "darsCat": "Categoría: Aplicaciones Educativas",
-    "darsDesc": "Tu tutor personal con IA para planes de estudio de 17 países y Al-Azhar. Resuelve tareas paso a paso con cámara en 9 idiomas.",
+    "darsDesc": "Tu tutor personal con IA para 17 países y Al-Azhar. Incluye resolución por cámara, apuntes PDF y Reto semanal de Amigos en 9 idiomas.",
     "darsTags": [
       "Educación",
       "17 Currículos",
@@ -1368,6 +1435,16 @@ google.com, pub-5678156801731088, DIRECT, f08c47fec0942fa0
       "Google Play"
     ],
     "darsCta": "Google Play (Publicado)",
+    "bridgeTitle": "Puente de Idiomas (Language Bridge)",
+    "bridgeCat": "Categoría: Aplicaciones Educativas",
+    "bridgeDesc": "Tutor personal con IA para aprender cualquier idioma desde tu lengua materna con perfiles separados, práctica oral y modo BYOK sin anuncios.",
+    "bridgeTags": [
+      "Idiomas",
+      "Conversación IA",
+      "Multiperfil",
+      "Sin anuncios"
+    ],
+    "bridgeCta": "Google Play",
     "ratbiTitle": "Ratbi: Sueldos y Nóminas (راتبي)",
     "ratbiCat": "Categoría: Finanzas y Salarios",
     "ratbiDesc": "Calculadora precisa de salarios, bonificaciones y nómina neta con cuenta regresiva y alertas del día de pago.",
@@ -1442,7 +1519,7 @@ google.com, pub-5678156801731088, DIRECT, f08c47fec0942fa0
     "tabGames": "🎮 Giochi e Svago",
     "darsTitle": "Private Tutor AI (درس خصوصي)",
     "darsCat": "Categoria: App Educative",
-    "darsDesc": "Il tuo tutor personale con IA per i programmi scolastici di 17 paesi e Al-Azhar. Risoluzione passo-passo con fotocamera in 9 lingue.",
+    "darsDesc": "Il tuo tutor IA per i programmi di 17 paesi e Al-Azhar. Include soluzioni con fotocamera, dispense PDF e Sfida settimanale tra Amici in 9 lingue.",
     "darsTags": [
       "Istruzione",
       "17 Programmi",
@@ -1450,6 +1527,16 @@ google.com, pub-5678156801731088, DIRECT, f08c47fec0942fa0
       "Google Play"
     ],
     "darsCta": "Google Play (Pubblicato)",
+    "bridgeTitle": "Ponte delle Lingue (Language Bridge)",
+    "bridgeCat": "Categoria: App Educative",
+    "bridgeDesc": "Tutor IA per imparare qualsiasi lingua dalla tua lingua madre con profili locali dedicati, dialogo interattivo e zero pubblicità.",
+    "bridgeTags": [
+      "Lingue",
+      "Dialoghi IA",
+      "Profili Locali",
+      "Senza Pubblicità"
+    ],
+    "bridgeCta": "Google Play",
     "ratbiTitle": "Ratbi: Calcolo Stipendi (راتبي)",
     "ratbiCat": "Categoria: Finanza e Stipendi",
     "ratbiDesc": "Calcolatore preciso di stipendi, indennità e busta paga con timer e notifiche della data di accredito.",
@@ -1524,7 +1611,7 @@ google.com, pub-5678156801731088, DIRECT, f08c47fec0942fa0
     "tabGames": "🎮 Oyun ve Eğlence",
     "darsTitle": "Private Tutor AI (درس خصوصي)",
     "darsCat": "Kategori: Eğitim Uygulamaları",
-    "darsDesc": "17 ülke ve El-Ezher müfredatını kapsayan kişisel yapay zekâ özel ders öğretmeniniz. 9 dilde kameralı soru çözümü.",
+    "darsDesc": "17 ülke ve El-Ezher müfredatı için kişisel yapay zekâ özel ders öğretmeniniz. Kameralı çözüm, PDF ders notları ve haftalık Arkadaş Meydan Okuması ile 9 dilde.",
     "darsTags": [
       "Eğitim",
       "17 Müfredat",
@@ -1532,6 +1619,16 @@ google.com, pub-5678156801731088, DIRECT, f08c47fec0942fa0
       "Google Play"
     ],
     "darsCta": "Google Play (Yayında)",
+    "bridgeTitle": "Dil Köprüsü (Language Bridge)",
+    "bridgeCat": "Kategori: Eğitim Uygulamaları",
+    "bridgeDesc": "Ana dilinizden dilediğiniz dili öğrenmeniz için kişisel yapay zeka öğretmeni, aile profilleri ve reklamsız BYOK sesli pratik.",
+    "bridgeTags": [
+      "Dil Öğrenimi",
+      "YZ Sohbet",
+      "Çoklu Profil",
+      "Reklamsız"
+    ],
+    "bridgeCta": "Google Play",
     "ratbiTitle": "Ratbi: Maaş ve Bordro (راتبي)",
     "ratbiCat": "Kategori: Finans ve Maaşlar",
     "ratbiDesc": "Geri sayım sayacı ve maaş günü bildirimleriyle maaş, ikramiye ve net bordro hesaplayıcısı.",
@@ -1606,7 +1703,7 @@ google.com, pub-5678156801731088, DIRECT, f08c47fec0942fa0
     "tabGames": "🎮 Игры и развлечения",
     "darsTitle": "Private Tutor AI (درس خصوصي)",
     "darsCat": "Категория: Образовательные приложения",
-    "darsDesc": "Ваш умный ИИ-репетитор по школьным программам 17 стран и Аль-Азхар. Пошаговое решение задач по фото на 9 языках.",
+    "darsDesc": "Ваш умный ИИ-репетитор по программам 17 стран и Аль-Азхар. Решение задач по фото, PDF-конспекты и еженедельный Челлендж с друзьями на 9 языках.",
     "darsTags": [
       "Образование",
       "17 Программ",
@@ -1614,6 +1711,16 @@ google.com, pub-5678156801731088, DIRECT, f08c47fec0942fa0
       "Google Play"
     ],
     "darsCta": "Google Play (Опубликовано)",
+    "bridgeTitle": "Языковой мост (Language Bridge)",
+    "bridgeCat": "Категория: Образовательные приложения",
+    "bridgeDesc": "ИИ-репетитор для изучения любого языка с вашим родным языком, отдельными окнами обучения для семьи и практикой речи без рекламы.",
+    "bridgeTags": [
+      "Языки",
+      "ИИ-диалоги",
+      "Профили",
+      "Без рекламы"
+    ],
+    "bridgeCta": "Google Play",
     "ratbiTitle": "Ratbi: Расчет зарплаты (راتبي)",
     "ratbiCat": "Категория: Финансы и зарплаты",
     "ratbiDesc": "Точный калькулятор зарплат, премий и окладов с таймером обратного отсчета и уведомлениями о дне выплаты.",
@@ -1688,7 +1795,7 @@ google.com, pub-5678156801731088, DIRECT, f08c47fec0942fa0
     "tabGames": "🎮 گیمز اور تفریح",
     "darsTitle": "Private Tutor AI (درس خصوصي)",
     "darsCat": "زمرہ: تعلیمی ایپلی کیشنز",
-    "darsDesc": "17 ممالک کے نصاب اور جامعہ الازہر کے لیے آپ کا سمارٹ ذاتی ٹیوٹر۔ 9 زبانوں میں کیمرے سے سوالات کا فوری حل۔",
+    "darsDesc": "17 ممالک کے نصاب اور جامعہ الازہر کے لیے سمارٹ ذاتی ٹیوٹر۔ کیمرے سے حل، PDF نوٹس اور ہفتہ وار فرینڈز چیلنج کے ساتھ 9 زبانوں میں۔",
     "darsTags": [
       "تعلیم",
       "17 نصاب",
@@ -1696,6 +1803,16 @@ google.com, pub-5678156801731088, DIRECT, f08c47fec0942fa0
       "گوگل پلے"
     ],
     "darsCta": "گوگل پلے (لائیو)",
+    "bridgeTitle": "لینگویج برج (Language Bridge)",
+    "bridgeCat": "زمرہ: تعلیمی ایپلی کیشنز",
+    "bridgeDesc": "اپنی مادری زبان سے دنیا کی کسی بھی زبان کو سیکھنے کا سمارٹ AI استاد، فیملی ونڈوز اور اشتہارات کے بغیر بول چال کی مشق کے ساتھ۔",
+    "bridgeTags": [
+      "زبانیں",
+      "AI مکالمہ",
+      "فیملی ونڈوز",
+      "بغیر اشتہار"
+    ],
+    "bridgeCta": "Google Play",
     "ratbiTitle": "Ratbi: تنخواہ اور حساب کتاب (راتبي)",
     "ratbiCat": "زمرہ: مالیات اور تنخواہیں",
     "ratbiDesc": "ملازمین کے لیے الاؤنسز اور نیٹ تنخواہ کا درست کیلکولیٹر بمعہ الٹی گنتی اور تنخواہ کے دن کے الرٹس۔",
@@ -1770,7 +1887,7 @@ google.com, pub-5678156801731088, DIRECT, f08c47fec0942fa0
     "tabGames": "🎮 游戏与休闲",
     "darsTitle": "Private Tutor AI (درس خصوصي)",
     "darsCat": "分类：教育类应用",
-    "darsDesc": "覆盖 17 国官方课程及爱资哈尔体系的智能个人 AI 辅导导师。支持 9 种语言拍照解题及详细步骤分析。",
+    "darsDesc": "覆盖 17 国官方课程及爱资哈尔体系的智能 AI 辅导导师。支持 9 种语言拍照解题、AI 学习笔记 PDF 与每周好友挑战赛。",
     "darsTags": [
       "教育",
       "17 国课程",
@@ -1778,6 +1895,16 @@ google.com, pub-5678156801731088, DIRECT, f08c47fec0942fa0
       "Google Play"
     ],
     "darsCta": "Google Play (已发布)",
+    "bridgeTitle": "语言之桥 (Language Bridge)",
+    "bridgeCat": "分类：教育类应用",
+    "bridgeDesc": "无广告 AI 语言导师：支持任意母语至目标语言学习，提供多成员学习窗口、发音训练及 BYOK Gemini 对话练习。",
+    "bridgeTags": [
+      "语言学习",
+      "AI 对话",
+      "多学习窗口",
+      "无广告"
+    ],
+    "bridgeCta": "Google Play",
     "ratbiTitle": "Ratbi: 薪资与考勤管理 (راتبي)",
     "ratbiCat": "分类：财务与薪资",
     "ratbiDesc": "精确的员工工资、津贴及净收入计算器，附带发薪日倒计时和准时到账通知。",
@@ -1852,7 +1979,7 @@ google.com, pub-5678156801731088, DIRECT, f08c47fec0942fa0
     "tabGames": "🎮 खेल और मनोरंजन",
     "darsTitle": "Private Tutor AI (درس خصوصي)",
     "darsCat": "श्रेणी: शैक्षणिक ऐप्स",
-    "darsDesc": "17 देशों के पाठ्यक्रम और अल-अजहर के लिए आपका स्मार्ट व्यक्तिगत एआई ट्यूटर। 9 भाषाओं में कैमरे से चरण-दर-चरण समाधान।",
+    "darsDesc": "17 देशों के पाठ्यक्रम और अल-अजहर के लिए आपका स्मार्ट एआई ट्यूटर। 9 भाषाओं में कैमरा समाधान, PDF नोट्स और साप्ताहिक मित्र चुनौती के साथ।",
     "darsTags": [
       "शिक्षा",
       "17 पाठ्यक्रम",
@@ -1860,6 +1987,16 @@ google.com, pub-5678156801731088, DIRECT, f08c47fec0942fa0
       "Google Play"
     ],
     "darsCta": "Google Play (लाइव)",
+    "bridgeTitle": "भाषा सेतु (Language Bridge)",
+    "bridgeCat": "श्रेणी: शैक्षणिक ऐप्स",
+    "bridgeDesc": "अपनी मातृभाषा से किसी भी नई भाषा को सीखने के लिए विज्ञापन-मुक्त AI शिक्षक, अलग-अलग फ़ैमिली विंडो और बोलने के अभ्यास के साथ।",
+    "bridgeTags": [
+      "भाषाएँ",
+      "AI संवाद",
+      "लर्निंग विंडो",
+      "विज्ञापन-मुक्त"
+    ],
+    "bridgeCta": "Google Play",
     "ratbiTitle": "Ratbi: वेतन और पेरोल (راتبي)",
     "ratbiCat": "श्रेणी: वित्त और वेतन",
     "ratbiDesc": "कर्मचारियों के लिए भत्ते और शुद्ध वेतन की सटीक गणना, काउंटडाउन टाइमर और वेतन दिवस अलर्ट के साथ।",
@@ -1934,7 +2071,7 @@ google.com, pub-5678156801731088, DIRECT, f08c47fec0942fa0
     "tabGames": "🎮 Jogos e Diversão",
     "darsTitle": "Private Tutor AI (درس خصوصي)",
     "darsCat": "Categoria: Aplicativos Educacionais",
-    "darsDesc": "Seu professor particular com IA para currículos de 17 países e Al-Azhar. Resolução de tarefas passo a passo por câmera em 9 idiomas.",
+    "darsDesc": "Seu professor particular com IA para currículos de 17 países e Al-Azhar. Inclui resolução por câmera, apostilas PDF e Desafio de Amigos semanal em 9 idiomas.",
     "darsTags": [
       "Educação",
       "17 Currículos",
@@ -1942,6 +2079,16 @@ google.com, pub-5678156801731088, DIRECT, f08c47fec0942fa0
       "Google Play"
     ],
     "darsCta": "Google Play (Publicado)",
+    "bridgeTitle": "Ponte de Idiomas (Language Bridge)",
+    "bridgeCat": "Categoria: Aplicativos Educacionais",
+    "bridgeDesc": "Tutor pessoal de idiomas com IA sem anúncios: aprenda qualquer idioma a partir da sua língua nativa com janelas familiares e diálogos por voz.",
+    "bridgeTags": [
+      "Idiomas",
+      "Diálogos IA",
+      "Janelas Locais",
+      "Sem Anúncios"
+    ],
+    "bridgeCta": "Google Play",
     "ratbiTitle": "Ratbi: Salários e Folha (راتبي)",
     "ratbiCat": "Categoria: Finanças e Salários",
     "ratbiDesc": "Calculadora precisa de salários, benefícios e folha líquida com contador regressivo e alertas de dia de pagamento.",
@@ -2016,7 +2163,7 @@ google.com, pub-5678156801731088, DIRECT, f08c47fec0942fa0
     "tabGames": "🎮 ゲーム・娯楽",
     "darsTitle": "Private Tutor AI (درس خصوصي)",
     "darsCat": "カテゴリー: 教育アプリ",
-    "darsDesc": "17か国の公式カリキュラムとアズハル教育に対応したAI家庭教師。9言語でカメラによる宿題解説をサポート。",
+    "darsDesc": "17か国の公式カリキュラムとアズハル教育に対応したAI家庭教師。9言語でカメラ解説、PDF教材作成、週間フレンドチャレンジに対応。",
     "darsTags": [
       "教育",
       "17か国のカリキュラム",
@@ -2024,6 +2171,16 @@ google.com, pub-5678156801731088, DIRECT, f08c47fec0942fa0
       "Google Play"
     ],
     "darsCta": "Google Play (公開中)",
+    "bridgeTitle": "言語の架け橋 (Language Bridge)",
+    "bridgeCat": "カテゴリー: 教育アプリ",
+    "bridgeDesc": "広告なしのAI語学チューター。母語からあらゆる言語を学べ、家族ごとの学習ウィンドウや音声ロールプレイに対応。",
+    "bridgeTags": [
+      "語学学習",
+      "AIロールプレイ",
+      "学習ウィンドウ",
+      "広告なし"
+    ],
+    "bridgeCta": "Google Play",
     "ratbiTitle": "Ratbi: 給与・手当計算 (راتبي)",
     "ratbiCat": "カテゴリー: 金融・給与",
     "ratbiDesc": "カウントダウンタイマーと給料日通知機能を備えた、従業員向けの高精度な給与・手当計算アプリ。",
@@ -2142,6 +2299,7 @@ google.com, pub-5678156801731088, DIRECT, f08c47fec0942fa0
 
       // تحديث وسوم الكروت
       renderTags('tagsDars', dictObj.darsTags);
+      renderTags('tagsBridge', dictObj.bridgeTags);
       renderTags('tagsRatbi', dictObj.ratbiTags);
       renderTags('tagsMasareefi', dictObj.masareefiTags);
       renderTags('tagsRoboz', dictObj.robozTags);
