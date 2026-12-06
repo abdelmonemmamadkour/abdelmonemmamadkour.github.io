@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
@@ -94,8 +94,17 @@
     <div class="lang-switch-bar">
         <a href="index.html" class="back-btn" id="backBtnText">⬅ العودة للمقر الرقمي (MADKOUR.tech)</a>
         <div class="lang-btns">
-            <button type="button" class="lang-btn active" onclick="setLang('ar')">العربية</button>
-            <button type="button" class="lang-btn" onclick="setLang('en')">English</button>
+            <select id="privacyLangSelect" class="lang-btn active" aria-label="Language" onchange="setLang(this.value)">
+                <option value="ar">🇸🇦 العربية (Arabic)</option>
+                <option value="en">🇬🇧 English</option>
+                <option value="fr">🇫🇷 Français</option>
+                <option value="de">🇩🇪 Deutsch</option>
+                <option value="es">🇪🇸 Español</option>
+                <option value="it">🇮🇹 Italiano</option>
+                <option value="tr">🇹🇷 Türkçe</option>
+                <option value="zh">🇨🇳 简体中文</option>
+                <option value="hi">🇮🇳 हिन्दी</option>
+            </select>
         </div>
     </div>
 
@@ -124,7 +133,7 @@
         <ul>
             <li><strong>أنواع الإعلانات المعروضة:</strong>
                 <ul>
-                    <li>إعلان <strong>بانر (Banner Ad)</strong> ثابت ومناسب في أعلى شاشة المحادثة دون التداخل مع كتابة الأسئلة.</li>
+                    <li>إعلان <strong>بانر تكيفي (Adaptive Banner Ad)</strong> ثابت ومناسب في أسفل الشاشة الرئيسية وأعلى شاشة المحادثة دون التداخل مع المحتوى أو كتابة الأسئلة.</li>
                     <li>إعلان <strong>بيني (Interstitial Ad)</strong> عند فتح المحادثة للمراحل الإعدادية والمتوسطة والثانوية والجامعية فقط مع الحفاظ على <strong>فاصل أمان زمني لا يقل عن 4 دقائق</strong> بين كل إعلان وآخر، مع <strong>حظر قطعي 100% للإعلانات البينية في المرحلة الابتدائية</strong> ومثيلاتها حول العالم.</li>
                     <li>إعلانات <strong>مكافأة اختيارية (Rewarded Ads)</strong> تُشاهد بمحض إرادة الطالب فقط عند انتهاء الرصيد اليومي للحصول على <strong>10 أسئلة إضافية</strong>.</li>
                 </ul>
@@ -188,7 +197,7 @@
         <ul>
             <li><strong>Ad Formats Used:</strong>
                 <ul>
-                    <li>A fixed <strong>Banner Ad</strong> positioned cleanly at the top of the chat screen without obstructing input controls.</li>
+                    <li>An <strong>Adaptive Banner Ad</strong> positioned cleanly at the bottom of the Home screen and top of the Chat screen without obstructing content or input controls.</li>
                     <li>An <strong>Interstitial Ad</strong> when opening a chat session for preparatory/middle, secondary, and university grades only, protected by a <strong>4-minute safety cooldown</strong> — and <strong>100% disabled for primary/elementary school stages</strong> worldwide.</li>
                     <li>Optional <strong>Rewarded Ads</strong> viewed strictly upon user choice after exhausting daily quota to unlock <strong>+10 bonus questions</strong>.</li>
                 </ul>
@@ -227,40 +236,299 @@
         <p style="margin-top:12px;">We may update this Privacy Policy as features evolve; any updates take effect from the revision date shown at the top of this page.</p>
     </div>
 
+    <div id="content-localized" class="card" dir="ltr" style="display:none;"></div>
+
     <div class="footer-note">
         &copy; 2026 Dars Khosousy (Private Tutor AI) • MADKOUR.tech. All rights reserved.
     </div>
 
     <script>
+        const LOCALIZED_PRIVACY = {
+            fr: {
+                back: '⬅ Retour à l’application',
+                title: '🎓 Politique de confidentialité — Dars Khosousy (Private Tutor AI)',
+                badge: 'Conforme Google Play & AdMob',
+                meta: 'Date d’effet : Décembre 2026 | Package : <code>tech.madkour.darskhosousy</code> | Développeur : Eng. Abdelmonem Madkour (MADKOUR.tech)',
+                intro: 'Bienvenue sur Dars Khosousy. Nous protégeons strictement la vie privée des élèves, parents et enseignants, en conformité totale avec les règles Google Play, COPPA, GDPR-K et Google AdMob.',
+                s1: '1. Données traitées et utilisation',
+                s1Items: [
+                    '<strong>Questions scolaires :</strong> En essai gratuit (5 Q/jour), les requêtes passent via notre proxy HTTPS sans état (<code>dars-proxy.vercel.app</code>) vers Google Gemini sans conservation. Avec votre clé BYOK (20 Q/jour + 10 questions bonus via pub récompensée), l’appareil se connecte directement en HTTPS à votre fournisseur (Gemini, OpenAI, DeepSeek ou Groq).',
+                    '<strong>Photos de devoirs :</strong> La caméra et le sélecteur Android Photo Picker sont utilisés uniquement à votre demande ; les images sont compressées localement et ne sont jamais archivées sur nos serveurs.',
+                    '<strong>Microphone & audio :</strong> Utilisé uniquement à la demande pour la dictée vocale ou le résumé audio (3 Mo max en mode gratuit / 12 Mo avec clé Gemini).',
+                    '<strong>Stockage local & Défi entre Amis :</strong> Préférences, historique, clé BYOK et statistiques hebdomadaires du <strong>Défi entre Amis</strong> (temps d’étude en chat, questions posées, fiches PDF téléchargées) restent strictement sur l’appareil (<code>allowBackup=false</code>). Le partage d’image s’effectue uniquement sur action volontaire.'
+                ],
+                s2: '2. Publicités (Google AdMob)',
+                s2Intro: 'Pour garder l’application gratuite, Dars Khosousy intègre Google AdMob (en modes Gratuit et BYOK) avec des garde-fous stricts :',
+                s2Items: [
+                    '<strong>Bannière adaptative :</strong> En bas de l’accueil et en haut du chat, sans gêner la saisie.',
+                    '<strong>Interstitiel contrôlé :</strong> Uniquement collège, lycée et université avec un <strong>délai de sécurité minimal de 4 minutes</strong> — et <strong>désactivé à 100 % en primaire</strong>.',
+                    '<strong>Publicité récompensée optionnelle :</strong> +10 questions bonus volontaires après épuisement du quota.',
+                    '<strong>Advertising ID & Consentement (UMP) :</strong> Traitement conforme aux règles Google Play / UMP. Réinitialisable dans Paramètres Android → Confidentialité → Annonces.'
+                ],
+                s3: '3. Protection des mineurs & IA (COPPA)',
+                s3Items: [
+                    'Aucune inscription ni collecte de nom, e-mail ou téléphone.',
+                    'Conformité Google Families : blocage total des interstitiels au primaire et filtrage familial des annonces.',
+                    'Mention claire du contenu généré par IA avec bouton <strong>« 🚩 Signaler »</strong> instantané.'
+                ],
+                s4: '4. Conservation et suppression',
+                s4Text: 'Toutes les données et statistiques étant stockées localement sur votre téléphone, le bouton « Effacer » (clé BYOK) ou la désinstallation/suppression des données efface tout immédiatement.',
+                s5: '5. Sécurité et contact',
+                s5Text: 'Toutes les connexions utilisent <code>HTTPS / TLS</code>. Aucune vente de données. Contact : <code>abdelmonem.m.a.madkour@gmail.com</code> — MADKOUR.tech.'
+            },
+            de: {
+                back: '⬅ Zurück zur App',
+                title: '🎓 Datenschutzrichtlinie — Dars Khosousy (Private Tutor AI)',
+                badge: 'Google Play & AdMob konform',
+                meta: 'Stand: Dezember 2026 | Paket: <code>tech.madkour.darskhosousy</code> | Entwickler: Eng. Abdelmonem Madkour (MADKOUR.tech)',
+                intro: 'Willkommen bei Dars Khosousy. Wir schützen die Privatsphäre von Schülern und Eltern streng gemäß Google Play, COPPA, GDPR-K und Google AdMob.',
+                s1: '1. Verarbeitete Daten und Nutzung',
+                s1Items: [
+                    '<strong>Lernfragen:</strong> Im Gratis-Modus (5 Fragen/Tag) werden Anfragen über unseren zustandslosen HTTPS-Proxy (<code>dars-proxy.vercel.app</code>) ohne Speicherung an Gemini geleitet. Im BYOK-Modus (20 Fragen/Tag + 10 Extra-Fragen per Rewarded Ad) verbindet sich Ihr Gerät direkt per HTTPS mit Gemini, OpenAI, DeepSeek oder Groq.',
+                    '<strong>Hausaufgaben-Fotos:</strong> Kamera und Android Photo Picker werden nur bei Aktivierung genutzt; keine Server-Archivierung.',
+                    '<strong>Mikrofon & Audio:</strong> Nur auf Abruf für Spracheingabe oder Vorlesungszusammenfassung (max. 3 MB Gratis / 12 MB Gemini-Key).',
+                    '<strong>Lokaler Speicher & Freunde-Challenge:</strong> Einstellungen, Chat-Verlauf, BYOK-Key und Wochenstatistiken für die <strong>Freunde-Challenge</strong> (Lernzeit, Fragen, PDF-Downloads) bleiben lokal auf dem Gerät (<code>allowBackup=false</code>).'
+                ],
+                s2: '2. Werbung (Google AdMob)',
+                s2Intro: 'Zur kostenlosen Finanzierung nutzt die App Google AdMob (Gratis & BYOK) unter strengen Schutzregeln:',
+                s2Items: [
+                    '<strong>Adaptiver Banner:</strong> Unten auf der Startseite und oben im Chat, ohne Inhalte zu verdecken.',
+                    '<strong>Interstitials:</strong> Nur ab Mittelstufe/Oberstufe/Uni mit <strong>4 Minuten Sicherheitsabstand</strong> — und <strong>100 % deaktiviert in der Grundschule</strong>.',
+                    '<strong>Optionale Belohnungsanzeigen:</strong> Freiwillige +10 Fragen nach Verbrauch des Tageslimits.',
+                    '<strong>Advertising ID & UMP:</strong> Einwilligung und Betrugsschutz gemäß Google-Richtlinie; jederzeit in den Android-Einstellungen zurücksetzbar.'
+                ],
+                s3: '3. Jugendschutz & KI-Sicherheit (COPPA)',
+                s3Items: [
+                    'Kein Konto, kein Name, keine E-Mail- oder Telefonnummer erforderlich.',
+                    'Google Play Families: keine Interstitials in der Grundschule, familienfreundliche Anzeigenfilterung.',
+                    'KI-Hinweis sowie direkter <strong>«🚩 Melden»</strong>-Button im Chat.'
+                ],
+                s4: '4. Speicherung & Löschung',
+                s4Text: 'Alle Daten und Challenge-Werte liegen nur lokal auf Ihrem Gerät. Mit „Löschen“ (Key) oder Deinstallation werden alle Daten sofort entfernt.',
+                s5: '5. Sicherheit & Kontakt',
+                s5Text: 'Verschlüsselte Übertragung via <code>HTTPS / TLS</code>. Kein Datenverkauf. Kontakt: <code>abdelmonem.m.a.madkour@gmail.com</code> — MADKOUR.tech.'
+            },
+            es: {
+                back: '⬅ Volver a la app',
+                title: '🎓 Política de Privacidad — Dars Khosousy (Private Tutor AI)',
+                badge: 'Cumple con Google Play y AdMob',
+                meta: 'Vigente: Diciembre 2026 | Paquete: <code>tech.madkour.darskhosousy</code> | Desarrollador: Eng. Abdelmonem Madkour (MADKOUR.tech)',
+                intro: 'Bienvenido a Dars Khosousy. Protegemos la privacidad de estudiantes y familias bajo las políticas de Google Play, COPPA, GDPR-K y Google AdMob.',
+                s1: '1. Datos tratados y uso',
+                s1Items: [
+                    '<strong>Consultas educativas:</strong> En el plan gratuito (5 preg./día), las consultas viajan por nuestro proxy HTTPS sin estado (<code>dars-proxy.vercel.app</code>) sin guardarse. Con clave propia BYOK (20 preg./día + 10 extra con anuncio con recompensa), el dispositivo conecta directo por HTTPS con Gemini, OpenAI, DeepSeek o Groq.',
+                    '<strong>Fotos de tareas:</strong> La cámara y Android Photo Picker solo se usan bajo demanda, sin almacenar imágenes en servidores.',
+                    '<strong>Micrófono y audio:</strong> Solicitado solo al pulsar dictado o resumen de clase (3 MB gratis / 12 MB con clave Gemini).',
+                    '<strong>Almacenamiento local y Reto de Amigos:</strong> Ajustes, historial, clave BYOK y métricas semanales del <strong>Reto de Amigos</strong> (tiempo en chat, preguntas y PDFs descargados) se guardan solo en tu teléfono (<code>allowBackup=false</code>).'
+                ],
+                s2: '2. Publicidad (Google AdMob)',
+                s2Intro: 'Para mantener la app gratuita, se usa Google AdMob (Gratis y BYOK) con estrictas medidas educativas:',
+                s2Items: [
+                    '<strong>Banner adaptativo:</strong> Parte inferior de Inicio y parte superior del Chat.',
+                    '<strong>Intersticial protegido:</strong> Solo secundaria, bachillerato y universidad con <strong>pausa de seguridad de 4 minutos</strong> — y <strong>100 % desactivado en primaria</strong>.',
+                    '<strong>Anuncios con recompensa opcionales:</strong> +10 preguntas adicionales al agotar el saldo diario.',
+                    '<strong>ID de publicidad y UMP:</strong> Conforme a la política de Google; configurable desde Ajustes de Android → Privacidad → Anuncios.'
+                ],
+                s3: '3. Privacidad infantil y seguridad IA (COPPA)',
+                s3Items: [
+                    'Sin registro de cuenta ni recolección de datos personales de menores.',
+                    'Clasificación apta para familias y botón <strong>«🚩 Reportar»</strong> para ocultar respuestas inadecuadas.'
+                ],
+                s4: '4. Retención y eliminación',
+                s4Text: 'Todo reside localmente en tu dispositivo. Pulsa «Borrar» para eliminar la clave o desinstala la app para eliminar todo al instante.',
+                s5: '5. Seguridad y contacto',
+                s5Text: 'Tráfico cifrado <code>HTTPS / TLS</code>. Sin venta de datos. Contacto: <code>abdelmonem.m.a.madkour@gmail.com</code> — MADKOUR.tech.'
+            },
+            it: {
+                back: '⬅ Torna all’app',
+                title: '🎓 Informativa sulla Privacy — Dars Khosousy (Private Tutor AI)',
+                badge: 'Conforme Google Play & AdMob',
+                meta: 'Aggiornamento: Dicembre 2026 | Pacchetto: <code>tech.madkour.darskhosousy</code> | Sviluppatore: Eng. Abdelmonem Madkour (MADKOUR.tech)',
+                intro: 'Benvenuto in Dars Khosousy. Rispettiamo rigorosamente le norme Google Play, COPPA, GDPR-K e Google AdMob per tutelare studenti e famiglie.',
+                s1: '1. Dati elaborati',
+                s1Items: [
+                    '<strong>Domande di studio:</strong> Nel piano gratuito (5/giorno) le richieste passano via proxy HTTPS stateless (<code>dars-proxy.vercel.app</code>) senza salvataggio. Con chiave BYOK (20/giorno + 10 extra con annuncio premio), il dispositivo comunica direttamente via HTTPS con Gemini, OpenAI, DeepSeek o Groq.',
+                    '<strong>Foto dei compiti:</strong> Fotocamera e Android Photo Picker usati solo su richiesta, senza archiviazione sui server.',
+                    '<strong>Microfono e audio:</strong> Attivo solo su comando per dettatura o riassunto lezioni (max 3 MB gratis / 12 MB con chiave Gemini).',
+                    '<strong>Memoria locale e Sfida tra Amici:</strong> Impostazioni, cronologia, chiave BYOK e statistiche settimanali della <strong>Sfida tra Amici</strong> (tempo di studio, domande, PDF scaricati) restano solo sul dispositivo (<code>allowBackup=false</code>).'
+                ],
+                s2: '2. Pubblicità (Google AdMob)',
+                s2Intro: 'Per offrire l’app gratuitamente, usiamo Google AdMob (Gratis e BYOK) con tutele dedicate:',
+                s2Items: [
+                    '<strong>Banner adattivo:</strong> In basso nella Home e in alto nella Chat.',
+                    '<strong>Interstitial protetto:</strong> Solo medie, superiori e università con <strong>intervallo di sicurezza di 4 minuti</strong> — e <strong>disattivato al 100% alle elementari</strong>.',
+                    '<strong>Annunci premio opzionali:</strong> +10 domande extra facoltative al termine della quota giornaliera.',
+                    '<strong>Advertising ID & UMP:</strong> Gestione consenso secondo le norme Google; modificabile dalle impostazioni Android.'
+                ],
+                s3: '3. Tutela dei minori & IA (COPPA)',
+                s3Items: [
+                    'Nessuna registrazione né raccolta di dati identificativi personali.',
+                    'Filtro contenuti adatto alle famiglie e pulsante <strong>«🚩 Segnala»</strong> per risposte inappropriate.'
+                ],
+                s4: '4. Conservazione e cancellazione',
+                s4Text: 'Tutti i dati restano in locale sul tuo telefono e vengono eliminati subito tramite «Elimina» o disinstallazione.',
+                s5: '5. Sicurezza e contatti',
+                s5Text: 'Connessioni cifrate <code>HTTPS / TLS</code>. Nessuna vendita di dati. Contatto: <code>abdelmonem.m.a.madkour@gmail.com</code> — MADKOUR.tech.'
+            },
+            tr: {
+                back: '⬅ Uygulamaya Dön',
+                title: '🎓 Gizlilik Politikası — Dars Khosousy (Private Tutor AI)',
+                badge: 'Google Play & AdMob Uyumlu',
+                meta: 'Yürürlük: Aralık 2026 | Paket: <code>tech.madkour.darskhosousy</code> | Geliştirici: Eng. Abdelmonem Madkour (MADKOUR.tech)',
+                intro: 'Dars Khosousy uygulamasına hoş geldiniz. Öğrencilerin ve velilerin gizliliğini Google Play, COPPA, GDPR-K ve Google AdMob politikalarına tam uyumla koruyoruz.',
+                s1: '1. İşlenen Veriler ve Kullanımı',
+                s1Items: [
+                    '<strong>Ders Soruları:</strong> Ücretsiz planda (günde 5 soru) istekler kayıt tutmayan HTTPS proxy (<code>dars-proxy.vercel.app</code>) üzerinden iletilir. BYOK modunda (günde 20 soru + ödüllü reklamla +10 soru) cihazınız doğrudan Gemini, OpenAI, DeepSeek veya Groq ile HTTPS üzerinden haberleşir.',
+                    '<strong>Ödev Fotoğrafları:</strong> Kamera ve Android Photo Picker yalnızca siz seçtiğinizde kullanılır; sunucularımızda arşivlenmez.',
+                    '<strong>Mikrofon ve Ses:</strong> Yalnızca sesli soru veya ders özeti için istenir (Ücretsiz 3 MB / Gemini anahtarı 12 MB sınır).',
+                    '<strong>Yerel Depolama ve Arkadaş Meydan Okuması:</strong> Tercihler, sohbet geçmişi, BYOK anahtarı ve <strong>Arkadaş Meydan Okuması</strong> haftalık verileri (çalışma süresi, soru sayısı, PDF indirmeleri) yalnızca cihazınızda tutulur (<code>allowBackup=false</code>).'
+                ],
+                s2: '2. Reklamlar (Google AdMob)',
+                s2Intro: 'Uygulamayı ücretsiz sunabilmek için her iki modda da güvenli AdMob kuralları uygulanır:',
+                s2Items: [
+                    '<strong>Uyarlanabilir Banner:</strong> Ana ekranın altında ve Sohbet ekranının üstünde sabitlenir.',
+                    '<strong>Geçiş Reklamı (Interstitial):</strong> Yalnızca ortaokul, lise ve üniversite için en az <strong>4 dakika güvenlik aralığıyla</strong> — ve <strong>ilkokulda %100 kapalı</strong>.',
+                    '<strong>İsteğe Bağlı Ödüllü Reklam:</strong> Günlük kota dolduğunda +10 ek soru kazandırır.',
+                    '<strong>Advertising ID & UMP:</strong> Google gizlilik ve UMP onay standartlarına uygundur; Android ayarlarından sıfırlanabilir.'
+                ],
+                s3: '3. Çocuk Güvenliği ve Yapay Zekâ (COPPA)',
+                s3Items: [
+                    'Hesap kaydı, ad, e-posta veya telefon numarası istenmez.',
+                    'Aile politikası uyumu: ilkokul kademesinde geçiş reklamı yasaktır ve sohbet içi <strong>«🚩 Bildir»</strong> butonu bulunur.'
+                ],
+                s4: '4. Veri Saklama ve Silme',
+                s4Text: 'Tüm geçmiş ve istatistikler yalnızca telefonunuzda saklanır. «Temizle» veya uygulamayı kaldırma işlemiyle veriler anında silinir.',
+                s5: '5. Güvenlik ve İletişim',
+                s5Text: 'Tüm bağlantılar <code>HTTPS / TLS</code> ile şifrelenir; veri satışı yapılmaz. İletişim: <code>abdelmonem.m.a.madkour@gmail.com</code> — MADKOUR.tech.'
+            },
+            zh: {
+                back: '⬅ 返回应用',
+                title: '🎓 隐私政策 — 私人辅导 (Dars Khosousy)',
+                badge: '符合 Google Play 与 AdMob 规范',
+                meta: '生效日期：2026年12月 | 包名：<code>tech.madkour.darskhosousy</code> | 开发者：Eng. Abdelmonem Madkour (MADKOUR.tech)',
+                intro: '欢迎使用 Dars Khosousy（私人辅导 AI）。我们严格遵守 Google Play 开发者政策、COPPA、GDPR-K 及 Google AdMob 广告规范，全面保护学生与家长隐私。',
+                s1: '1. 信息处理与使用方式',
+                s1Items: [
+                    '<strong>学习提问：</strong>在每日免费体验模式（每天 5 题）下，请求通过无状态加密代理 (<code>dars-proxy.vercel.app</code>) 转发且不留存日志；在个人密钥 BYOK 模式（每天 20 题，激励广告可再领 +10 题）下，设备直接通过 HTTPS 连接您选定的 AI 服务商（Gemini、OpenAI、DeepSeek 或 Groq）。',
+                    '<strong>作业拍照：</strong>仅在您主动拍照或通过系统 Android Photo Picker 选图时使用，绝不在服务器存档。',
+                    '<strong>麦克风与音频：</strong>仅在语音提问或课堂录音总结时按需申请权限（免费模式上限 3 MB / 个人 Gemini 密钥 12 MB）。',
+                    '<strong>本地存储与好友挑战统计：</strong>应用设置、学习记录、BYOK 密钥及<strong>好友挑战</strong>周统计数据（学习时长、提问次数、下载 PDF 次数）<strong>仅保存在您的手机本地</strong>（已禁用云备份 <code>allowBackup=false</code>），不会上传服务器。'
+                ],
+                s2: '2. 广告与第三方服务 (Google AdMob)',
+                s2Intro: '为保证应用及课程免费开放，免费与 BYOK 模式均严格按以下规则接入 Google AdMob：',
+                s2Items: [
+                    '<strong>自适应横幅广告：</strong>位于首页底部与聊天页顶部，不遮挡操作内容。',
+                    '<strong>受保护的插屏广告：</strong>仅在初中、高中与大学阶段显示，具备 <strong>4 分钟安全冷却间隔</strong>，且对<strong>小学阶段 100% 屏蔽</strong>。',
+                    '<strong>可选激励视频广告：</strong>每日题数用完后，由用户自愿观看以解锁 <strong>+10 道加赠题目</strong>。',
+                    '<strong>Advertising ID 与 UMP 同意弹窗：</strong>遵循 Google 隐私政策与合规同意框架，您可在 Android 设置中随时重置广告 ID。'
+                ],
+                s3: '3. 未成年人保护与 AI 安全 (COPPA)',
+                s3Items: [
+                    '无需注册账号，不收集姓名、邮箱或手机号。',
+                    '严格遵循家庭友好分级，小学阶段禁播插屏广告，聊天内提供<strong>「🚩 举报」</strong>按钮。'
+                ],
+                s4: '4. 数据保留与删除',
+                s4Text: '所有数据均仅存本地；点击“清除”即可移除密钥，卸载或清除应用数据即可一键删除全部本地记录。',
+                s5: '5. 安全与联系我们',
+                s5Text: '全程采用 <code>HTTPS / TLS</code> 加密传输，绝不出售个人数据。联系邮箱：<code>abdelmonem.m.a.madkour@gmail.com</code> — MADKOUR.tech。'
+            },
+            hi: {
+                back: '⬅ ऐप पर वापस जाएँ',
+                title: '🎓 गोपनीयता नीति — Dars Khosousy (Private Tutor AI)',
+                badge: 'Google Play और AdMob अनुरूप',
+                meta: 'प्रभावी तिथि: दिसंबर 2026 | पैकेज: <code>tech.madkour.darskhosousy</code> | डेवलपर: Eng. Abdelmonem Madkour (MADKOUR.tech)',
+                intro: 'Dars Khosousy में आपका स्वागत है। हम Google Play नीतियों, COPPA, GDPR-K और Google AdMob मानकों के पूर्ण पालन के साथ छात्रों और अभिभावकों की गोपनीयता की रक्षा करते हैं।',
+                s1: '1. डेटा प्रोसेसिंग और उपयोग',
+                s1Items: [
+                    '<strong>अध्ययन प्रश्न:</strong> मुफ्त ट्रायल (रोज़ 5 प्रश्न) में अनुरोध स्टेटलेस HTTPS प्रॉक्सी (<code>dars-proxy.vercel.app</code>) से बिना सेव किए भेजे जाते हैं। अपनी BYOK कुंजी (रोज़ 20 प्रश्न + रिवॉर्ड विज्ञापन से +10 अतिरिक्त प्रश्न) के साथ आपका डिवाइस सीधे HTTPS के माध्यम से Gemini, OpenAI, DeepSeek या Groq से जुड़ता है।',
+                    '<strong>होमवर्क फोटो:</strong> कैमरा और सिस्टम Android Photo Picker केवल आपके चुनने पर उपयोग किए जाते हैं और हमारे सर्वर पर संग्रहीत नहीं होते।',
+                    '<strong>माइक्रोफोन व ऑडियो:</strong> केवल बोलकर पूछने या लेक्चर सारांश (मुफ्त 3 MB / Gemini कुंजी 12 MB सीमा) पर मांगा जाता है।',
+                    '<strong>लोकल स्टोरेज और मित्र चुनौती:</strong> सेटिंग्स, चैट इतिहास, BYOK कुंजी और <strong>मित्र चुनौती</strong> के साप्ताहिक आँकड़े (चैट अध्ययन समय, प्रश्न, डाउनलोड PDF) केवल आपके डिवाइस पर स्थानीय रूप से सुरक्षित रहते हैं (<code>allowBackup=false</code>)।'
+                ],
+                s2: '2. विज्ञापन और Google AdMob',
+                s2Intro: 'ऐप को निःशुल्क रखने हेतु मुफ्त और BYOK दोनों मोड में सुरक्षित AdMob नियम लागू हैं:',
+                s2Items: [
+                    '<strong>एडेप्टिव बैनर विज्ञापन:</strong> होम स्क्रीन के नीचे और चैट स्क्रीन के ऊपर स्थित।',
+                    '<strong>इंटरस्टीशियल विज्ञापन:</strong> केवल मिडिल, हाई स्कूल और यूनिवर्सिटी छात्रों के लिए <strong>4 मिनट के सुरक्षा अंतराल</strong> के साथ — और <strong>प्राथमिक स्तर (Elementary) पर 100% बंद</strong>।',
+                    '<strong>वैकल्पिक रिवॉर्ड विज्ञापन:</strong> दैनिक कोटा खत्म होने पर उपयोगकर्ता की इच्छा से +10 अतिरिक्त प्रश्न पाने के लिए।',
+                    '<strong>Advertising ID और UMP सहमति:</strong> Google गोपनीयता नीति के अनुरूप; Android सेटिंग्स से कभी भी रीसेट या नियंत्रित किया जा सकता है।'
+                ],
+                s3: '3. बाल गोपनीयता और AI सुरक्षा (COPPA)',
+                s3Items: [
+                    'कोई अकाउंट पंजीकरण, नाम, ईमेल या फ़ोन नंबर नहीं लिया जाता।',
+                    'पारिवारिक-सुरक्षित विज्ञापन मानक और चैट में अनुचित उत्तर छिपाने हेतु <strong>«🚩 रिपोर्ट करें»</strong> बटन शामिल है।'
+                ],
+                s4: '4. डेटा हटाना और नियंत्रण',
+                s4Text: 'सभी डेटा आपके फोन पर स्थानीय रहते हैं; कुंजी हटाने के लिए «साफ़ करें» दबाएँ या ऐप अनइंस्टॉल कर सभी स्थानीय डेटा तुरंत हटाएँ।',
+                s5: '5. सुरक्षा और संपर्क',
+                s5Text: 'सभी संचार <code>HTTPS / TLS</code> से एन्क्रिप्टेड हैं। कोई डेटा बिक्री नहीं। संपर्क: <code>abdelmonem.m.a.madkour@gmail.com</code> — MADKOUR.tech।'
+            }
+        };
+
         function setLang(lang) {
             const arContent = document.getElementById('content-ar');
             const enContent = document.getElementById('content-en');
+            const locContent = document.getElementById('content-localized');
             const backBtn = document.getElementById('backBtnText');
-            const btns = document.querySelectorAll('.lang-btn');
+            const selectEl = document.getElementById('privacyLangSelect');
 
-            btns.forEach(b => b.classList.remove('active'));
+            const validLang = (lang === 'ar' || lang === 'en' || LOCALIZED_PRIVACY[lang]) ? lang : 'en';
+            if (selectEl) selectEl.value = validLang;
 
-            if (lang === 'en') {
-                arContent.style.display = 'none';
-                enContent.style.display = 'block';
-                document.documentElement.lang = 'en';
-                document.documentElement.dir = 'ltr';
-                backBtn.textContent = '⬅ Back to MADKOUR.tech';
-                btns[1].classList.add('active');
-            } else {
+            if (validLang === 'ar') {
                 arContent.style.display = 'block';
                 enContent.style.display = 'none';
+                locContent.style.display = 'none';
                 document.documentElement.lang = 'ar';
                 document.documentElement.dir = 'rtl';
-                backBtn.textContent = '⬅ العودة للمقر الرقمي (MADKOUR.tech)';
-                btns[0].classList.add('active');
+                if (backBtn) backBtn.textContent = '⬅ العودة للمقر الرقمي (MADKOUR.tech)';
+            } else if (validLang === 'en') {
+                arContent.style.display = 'none';
+                enContent.style.display = 'block';
+                locContent.style.display = 'none';
+                document.documentElement.lang = 'en';
+                document.documentElement.dir = 'ltr';
+                if (backBtn) backBtn.textContent = '⬅ Back to MADKOUR.tech';
+            } else {
+                const d = LOCALIZED_PRIVACY[validLang];
+                arContent.style.display = 'none';
+                enContent.style.display = 'none';
+                locContent.innerHTML = `
+                    <h1>${d.title}</h1>
+                    <p><span class="badge">${d.badge}</span> &nbsp; ${d.meta}</p>
+                    <p>${d.intro}</p>
+                    <h2>${d.s1}</h2>
+                    <ul>${d.s1Items.map(x => `<li>${x}</li>`).join('')}</ul>
+                    <h2>${d.s2}</h2>
+                    <p>${d.s2Intro}</p>
+                    <ul>${d.s2Items.map(x => `<li>${x}</li>`).join('')}</ul>
+                    <h2>${d.s3}</h2>
+                    <ul>${d.s3Items.map(x => `<li>${x}</li>`).join('')}</ul>
+                    <h2>${d.s4}</h2>
+                    <p>${d.s4Text}</p>
+                    <h2>${d.s5}</h2>
+                    <div class="contact-box"><p style="margin:0;">${d.s5Text}</p></div>
+                `;
+                locContent.style.display = 'block';
+                document.documentElement.lang = validLang;
+                document.documentElement.dir = 'ltr';
+                if (backBtn) backBtn.textContent = '⬅ MADKOUR.tech';
             }
         }
 
-        // Auto-detect browser/device language
-        if (navigator.language && !navigator.language.startsWith('ar')) {
-            setLang('en');
-        }
+        (function initPrivacyLang() {
+            const params = new URLSearchParams(window.location.search || '');
+            const qLang = (params.get('lang') || '').toLowerCase().split('-')[0];
+            if (qLang && (qLang === 'ar' || qLang === 'en' || LOCALIZED_PRIVACY[qLang])) {
+                setLang(qLang);
+                return;
+            }
+            const navLang = (navigator.language || 'ar').toLowerCase().split('-')[0];
+            if (navLang === 'ar') setLang('ar');
+            else if (LOCALIZED_PRIVACY[navLang]) setLang(navLang);
+            else setLang('en');
+        })();
     </script>
 </body>
 </html>
+
